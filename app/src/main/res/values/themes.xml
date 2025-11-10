@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Application theme used by AndroidManifest -->
+    <style name="Theme.FitLife" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- These are mostly for legacy Views; Compose uses FitLifeTheme in Theme.kt -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+</resources>
