@@ -30,9 +30,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +52,7 @@ import androidx.navigation.compose.rememberNavController
 import com.emmanuel.fitlife.ui.navigation.Destinations
 import com.emmanuel.fitlife.ui.theme.FitLifeTheme
 import com.emmanuel.fitlife.util.SessionManager
+
 // ---------------------- Runtime Screen ----------------------
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -59,7 +60,7 @@ import com.emmanuel.fitlife.util.SessionManager
 fun HomeScreen(
     nav: NavController
 ) {
-    val userEmail = com.emmanuel.fitlife.util.SessionManager.currentUserEmail
+    val userEmail = SessionManager.currentUserEmail
 
     HomeScreenContent(
         currentUserEmail = userEmail,
@@ -72,8 +73,8 @@ fun HomeScreen(
     )
 }
 
-
 // ---------------------- Pure UI Content ----------------------
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreenContent(
@@ -361,6 +362,7 @@ fun HomeScreenContent(
         }
     }
 }
+
 @Composable
 private fun QuickLinkCard(
     title: String,
@@ -410,6 +412,7 @@ fun HomeScreenPreview() {
         ) {
             composable("homePreview") {
                 HomeScreenContent(
+                    currentUserEmail = "don@fitlife.com", // 👈 fake logged-in user for preview
                     onLoginClick = { navController.navigate("loginPreview") },
                     onSignupClick = { navController.navigate("signupPreview") },
                     onBrowseRoutinesClick = { navController.navigate("routinesPreview") },

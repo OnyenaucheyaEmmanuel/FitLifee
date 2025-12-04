@@ -1,6 +1,5 @@
 package com.emmanuel.fitlife.ui.screens.Auth
 
-import com.emmanuel.fitlife.util.SessionManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -27,9 +26,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import com.emmanuel.fitlife.repo.UserRepository
 import com.emmanuel.fitlife.ui.navigation.Destinations
 import com.emmanuel.fitlife.ui.theme.FitLifeTheme
@@ -114,6 +110,11 @@ fun SignupScreenContent(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Text(
+                "Create your FitLife account",
+                style = MaterialTheme.typography.titleMedium
+            )
+
             OutlinedTextField(
                 value = email,
                 onValueChange = onEmailChange,
@@ -146,83 +147,32 @@ fun SignupScreenContent(
     }
 }
 
-// ---------------------- Preview with simple navigation graph ----------------------
+// ---------------------- Simple Preview (no ViewModel, no nav) ----------------------
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun SignupScreenWithNavPreview() {
+fun SignupScreenContentPreview() {
     FitLifeTheme {
-        val navController = rememberNavController()
+        var email by remember { mutableStateOf("emmanuel@fitlife.com") }
+        var password by remember { mutableStateOf("password123") }
+        var error by remember { mutableStateOf<String?>(null) }
 
-        NavHost(
-            navController = navController,
-            startDestination = "signupPreview"
-        ) {
-            // Signup preview destination using pure UI content
-            composable("signupPreview") {
-                var email by remember { mutableStateOf("emmanuel@fitlife.com") }
-                var password by remember { mutableStateOf("password123") }
-                var error by remember { mutableStateOf<String?>(null) }
-
-                SignupScreenContent(
-                    email = email,
-                    password = password,
-                    onEmailChange = { email = it },
-                    onPasswordChange = { password = it },
-                    onSignupClick = {
-                        vm.signup(email, password) {
-                            com.emmanuel.fitlife.util.SessionManager.currentUserEmail = email
-                            nav.navigate(Destinations.RoutineList.route) {
-                                popUpTo(Destinations.Signup.route) { inclusive = true }
-                            }
-                        }
-                    },
-
-                    onLoginClick = {
-                        navController.navigate("loginPreview")
-                    },
-                    error = error
-                )
-            }
-
-            // Fake routines destination for preview/demo
-            composable("routinesPreview") {
-                Scaffold(
-                    topBar = { TopAppBar(title = { Text("Routines (Preview)") }) }
-                ) { padding ->
-                    Column(
-                        modifier = Modifier
-                            .padding(padding)
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text("This is where the RoutineListScreen would appear.")
-                        TextButton(onClick = { navController.popBackStack() }) {
-                            Text("Back to Signup")
-                        }
-                    }
+        SignupScreenContent(
+            email = email,
+            password = password,
+            onEmailChange = { email = it },
+            onPasswordChange = { password = it },
+            onSignupClick = {
+                // Preview-only: fake validation
+                error = if (email.isBlank() || password.isBlank()) {
+                    "Please enter email and password"
+                } else {
+                    null
                 }
-            }
-
-            // Fake login destination for preview/demo
-            composable("loginPreview") {
-                Scaffold(
-                    topBar = { TopAppBar(title = { Text("Login (Preview)") }) }
-                ) { padding ->
-                    Column(
-                        modifier = Modifier
-                            .padding(padding)
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text("This is where the LoginScreen would appear.")
-                        TextButton(onClick = { navController.popBackStack() }) {
-                            Text("Back to Signup")
-                        }
-                    }
-                }
-            }
-        }
+            },
+            onLoginClick = { /* preview: no-op */ },
+            error = error
+        )
     }
 }
